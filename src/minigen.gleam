@@ -483,9 +483,9 @@ fn list_go(
   ls: List(a),
   n: Int,
 ) -> #(Seed, List(a)) {
-  case n {
-    0 -> #(seed, ls)
-    _ -> {
+  case n <= 0 {
+    True -> #(seed, ls)
+    False -> {
       let Generator(f) = gen
       let #(next_seed, value) = f(seed)
       let next_ls = list.prepend(ls, value)
