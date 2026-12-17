@@ -29,6 +29,8 @@ jobs:
       - run: gleam test
       - run: gleam format --check src test
       - name: Publish to Hex
-        run: gleam publish --yes
+        # For 0.x releases Gleam asks to type this confirmation phrase.
+        # It is ignored for versions >= 1.0.0.
+        run: printf '%s\n' 'I am not using semantic versioning' | gleam publish --yes
         env:
           HEXPM_API_KEY: ${{ secrets.HEXPM_API_KEY }}
