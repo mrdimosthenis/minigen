@@ -69,7 +69,7 @@ pub fn integer_test() {
 
   should.be_true(random_integer >= 0)
 
-  should.be_true(random_integer < 10)
+  should.be_true(random_integer < 5)
 }
 
 pub fn boolean_test() {
@@ -260,6 +260,11 @@ pub fn string_test() {
   |> minigen.string
   |> minigen.run_with_seed(1000)
   |> should.equal("")
+
+  -1
+  |> minigen.string
+  |> minigen.run_with_seed(1000)
+  |> should.equal("")
 }
 
 pub fn list_test() {
@@ -285,6 +290,11 @@ pub fn list_test() {
 
   minigen.integer(5)
   |> minigen.list(0)
+  |> minigen.run_with_seed(1000)
+  |> should.equal([])
+
+  minigen.integer(5)
+  |> minigen.list(-1)
   |> minigen.run_with_seed(1000)
   |> should.equal([])
 
