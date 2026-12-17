@@ -16,6 +16,26 @@ pub fn always_test() {
   |> should.equal(7)
 }
 
+pub fn map_test() {
+  minigen.always(5)
+  |> minigen.map(fn(x) { x + 1 })
+  |> minigen.run_with_seed(1000)
+  |> should.equal(6)
+
+  minigen.float()
+  |> minigen.map(fn(x) { x +. 1.0 })
+  |> minigen.run_with_seed(1000)
+  |> should.equal(1.27586903946041397)
+
+  [
+    minigen.float() |> minigen.map(fn(x) { x +. 1.0 }),
+    minigen.float(),
+  ]
+  |> minigen.sequence
+  |> minigen.run_with_seed(1000)
+  |> should.equal([1.27586903946041397, 0.1952355138836377])
+}
+
 pub fn float_test() {
   minigen.float()
   |> minigen.run_with_seed(1000)
