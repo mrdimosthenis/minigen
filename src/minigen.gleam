@@ -399,7 +399,7 @@ pub fn shuffled_list(ls: List(a)) -> Generator(List(a)) {
       let gen =
         ls
         |> list.length
-        |> list.range(1)
+        |> descending_range
         |> list.map(integer)
         |> sequence
       {
@@ -414,6 +414,18 @@ pub fn shuffled_list(ls: List(a)) -> Generator(List(a)) {
       |> map(pair.first)
     }
   }
+}
+
+fn descending_range_loop(i: Int, acc: List(Int)) -> List(Int) {
+  case i <= 0 {
+    True -> acc
+    False -> descending_range_loop(i - 1, [i, ..acc])
+  }
+}
+
+fn descending_range(n: Int) -> List(Int) {
+  descending_range_loop(n, [])
+  |> list.reverse
 }
 
 fn graphemes() -> List(String) {
