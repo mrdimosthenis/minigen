@@ -8,7 +8,7 @@ Pure random data generation library, appropriate for realistic simulations in th
 
 ```erlang
 {deps, [
-    {minigen, "0.2.0-RC1"}
+    {minigen, "0.2.0"}
 ]}.
 ```
 
@@ -17,7 +17,7 @@ Pure random data generation library, appropriate for realistic simulations in th
 ```elixir
 defp deps do
   [
-    {:minigen, "~> 0.2.0-RC1", manager: :rebar3}
+    {:minigen, "~> 0.2.0", manager: :rebar3}
   ]
 end
 ```

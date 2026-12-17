@@ -1,5 +1,5 @@
 name = "minigen"
-version = "0.2.0-RC1"
+version = "0.2.0"
 
 description = "Pure random data generation, appropriate for realistic simulations"
 licences = ["Apache-2.0"]
